@@ -330,3 +330,48 @@
     flex-basis: 34px;
   }
 }
+
+
+/* Correctif mobile : le champ de saisie reste au-dessus du menu inférieur.
+   Le menu n'est ni déplacé ni redimensionné. */
+@media (max-width: 600px) {
+  .messaging-page {
+    height: var(--visible-viewport-height, 100dvh) !important;
+    min-height: 0 !important;
+    padding-bottom: max(84px, calc(72px + env(safe-area-inset-bottom))) !important;
+    overflow: hidden;
+  }
+
+  .messaging-main {
+    min-height: 0;
+    flex: 1 1 auto;
+  }
+
+  .chat-container {
+    min-height: 0;
+    flex: 1 1 0;
+  }
+
+  .input-container {
+    position: relative;
+    z-index: 1001;
+    flex: 0 0 auto;
+    margin-bottom: 2px;
+    background: #fff;
+  }
+
+  .input-container input[type="text"] {
+    min-width: 0;
+    scroll-margin-bottom: 100px;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+}
+
+@supports (height: 100dvh) {
+  @media (max-width: 600px) {
+    .messaging-page {
+      height: var(--visible-viewport-height, 100dvh) !important;
+    }
+  }
+}

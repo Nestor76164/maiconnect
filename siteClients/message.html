@@ -94,6 +94,39 @@
         messageInput.focus();
       }
     });
+
+    // Sur mobile, adapte la hauteur de la page à la zone réellement visible
+    // lorsque le clavier virtuel s'ouvre. La barre de navigation reste intacte.
+    (function () {
+      const page = document.querySelector('.messaging-page');
+      const input = document.getElementById('messageInput');
+      const form = document.getElementById('messageForm');
+      const viewport = window.visualViewport;
+
+      function fitVisibleArea() {
+        if (!page || !viewport) return;
+        page.style.setProperty('--visible-viewport-height', viewport.height + 'px');
+      }
+
+      if (viewport) {
+        fitVisibleArea();
+        viewport.addEventListener('resize', fitVisibleArea);
+        viewport.addEventListener('scroll', fitVisibleArea);
+      }
+
+      if (input && form) {
+        input.addEventListener('focus', function () {
+          window.setTimeout(function () {
+            fitVisibleArea();
+            form.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+          }, 120);
+        });
+      }
+
+      window.addEventListener('orientationchange', function () {
+        window.setTimeout(fitVisibleArea, 250);
+      });
+    })();
   </script>
 </body>
 
