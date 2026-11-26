@@ -1,0 +1,332 @@
+/* Messagerie — identité visuelle harmonisée avec Accueil, Statistiques et Notifications */
+.messaging-page {
+  --msg-blue: #1769d2;
+  --msg-blue-pale: #edf5ff;
+  --msg-ink: #1c2b3f;
+  --msg-muted: #718096;
+  --msg-border: #e5ebf3;
+  margin: 0 !important;
+  min-height: 100vh;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 22px 92px !important;
+  overflow: hidden;
+  background: #f4f7fc !important;
+  color: var(--msg-ink);
+  font-family: "Segoe UI", Arial, sans-serif !important;
+  box-sizing: border-box;
+}
+
+.messaging-page *,
+.messaging-page *::before,
+.messaging-page *::after {
+  box-sizing: border-box;
+}
+
+.messaging-main {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  width: min(900px, 100%);
+  min-height: 0;
+  margin: 0 auto;
+}
+
+.messaging-header {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 15px;
+  margin: 0 0 14px;
+  padding: 15px 20px;
+  background: #fff;
+  border: 1px solid var(--msg-border);
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(28, 55, 90, .06);
+}
+
+.messaging-header-icon {
+  display: flex;
+  flex: 0 0 45px;
+  width: 45px;
+  height: 45px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: var(--msg-blue-pale);
+  color: var(--msg-blue);
+  font-size: 19px;
+}
+
+.messaging-header-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+
+.messaging-kicker {
+  margin: 0 !important;
+  color: var(--msg-blue) !important;
+  font-size: 9px !important;
+  font-weight: 800 !important;
+  letter-spacing: 1.2px;
+}
+
+.messaging-header h1 {
+  margin: 0 !important;
+  padding: 0 !important;
+  color: var(--msg-ink) !important;
+  font-size: 21px !important;
+  font-weight: 750 !important;
+  line-height: 1.2 !important;
+  text-align: left !important;
+}
+
+.messaging-subtitle {
+  margin: 0 !important;
+  color: var(--msg-muted) !important;
+  font-size: 11px !important;
+  line-height: 1.35;
+}
+
+.chat-container {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 0;
+  width: 100%;
+  padding: 18px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #fff;
+  border: 1px solid var(--msg-border);
+  border-radius: 18px 18px 8px 8px;
+  box-shadow: 0 8px 24px rgba(28, 55, 90, .045);
+}
+
+.chat-day-separator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin: 0 0 2px;
+}
+
+.chat-day-separator span {
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: #f1f5fa;
+  color: var(--msg-muted);
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.message {
+  position: relative;
+  width: fit-content;
+  max-width: min(76%, 590px);
+  padding: 11px 14px;
+  border: 1px solid transparent;
+  border-radius: 15px;
+  box-shadow: 0 2px 7px rgba(25, 50, 80, .045);
+}
+
+.message.received {
+  align-self: flex-start;
+  color: var(--msg-ink);
+  background: #f3f6fa;
+  border-color: #e9eef5;
+  border-bottom-left-radius: 5px;
+}
+
+.message.sent {
+  align-self: flex-end;
+  color: #fff;
+  background: var(--msg-blue);
+  border-bottom-right-radius: 5px;
+}
+
+.message-sender {
+  margin: 0 0 5px;
+  color: var(--msg-blue);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.message.sent .message-sender {
+  color: rgba(255, 255, 255, .8);
+}
+
+.message p {
+  margin: 0 !important;
+  color: inherit !important;
+  font-size: 13px !important;
+  line-height: 1.55 !important;
+  overflow-wrap: anywhere;
+}
+
+.input-container {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  margin: 0;
+  padding: 12px;
+  background: #fff;
+  border: 1px solid var(--msg-border);
+  border-top: 0;
+  border-radius: 0 0 18px 18px;
+  box-shadow: 0 8px 24px rgba(28, 55, 90, .045);
+}
+
+.input-container input[type="text"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 43px;
+  padding: 0 15px;
+  border: 1px solid #dce5f0;
+  border-radius: 24px;
+  outline: none;
+  background: #f8fafd;
+  color: var(--msg-ink);
+  font: inherit;
+  font-size: 13px;
+}
+
+.input-container input[type="text"]:focus {
+  border-color: var(--msg-blue);
+  box-shadow: 0 0 0 3px rgba(23, 105, 210, .10);
+}
+
+.input-container button {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 105px;
+  height: 43px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 24px;
+  background: var(--msg-blue);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.input-container button:hover {
+  background: #1058b6;
+}
+
+.messaging-page .menu {
+  z-index: 1000;
+}
+
+.messaging-page .menu-icon-message {
+  color: var(--msg-blue) !important;
+  font-size: 22px !important;
+}
+
+@media (max-width: 600px) {
+  .messaging-page {
+    padding: 10px 10px 78px !important;
+  }
+
+  .messaging-header {
+    gap: 10px;
+    margin-bottom: 9px;
+    padding: 10px 12px;
+    border-radius: 15px;
+  }
+
+  .messaging-header-icon {
+    flex-basis: 38px;
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    font-size: 16px;
+  }
+
+  .messaging-kicker {
+    font-size: 8px !important;
+  }
+
+  .messaging-header h1 {
+    font-size: 17px !important;
+  }
+
+  .messaging-subtitle {
+    font-size: 9px !important;
+  }
+
+  .chat-container {
+    gap: 10px;
+    padding: 12px 10px;
+    border-radius: 15px 15px 6px 6px;
+  }
+
+  .message {
+    max-width: 88%;
+    padding: 9px 11px;
+    border-radius: 13px;
+  }
+
+  .message p {
+    font-size: 12px !important;
+    line-height: 1.5 !important;
+  }
+
+  .message-sender {
+    font-size: 9px;
+  }
+
+  .input-container {
+    gap: 7px;
+    padding: 9px;
+    border-radius: 0 0 15px 15px;
+  }
+
+  .input-container input[type="text"] {
+    height: 40px;
+    padding: 0 12px;
+    font-size: 12px;
+  }
+
+  .input-container button {
+    min-width: 43px;
+    width: 43px;
+    height: 40px;
+    padding: 0;
+    font-size: 14px;
+  }
+
+  .input-container button span {
+    display: none;
+  }
+}
+
+@media (max-height: 650px) {
+  .messaging-page {
+    padding-top: 7px !important;
+  }
+
+  .messaging-header {
+    margin-bottom: 7px;
+    padding-top: 7px;
+    padding-bottom: 7px;
+  }
+
+  .messaging-header-icon {
+    width: 34px;
+    height: 34px;
+    flex-basis: 34px;
+  }
+}

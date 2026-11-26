@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f3f7fc">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="barre/graph.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.5.1"></script>
+    <title>Suivi de consommation</title>
+</head>
+
+<body class="history-page">
+    <main class="history-main">
+        <header class="history-header">
+            <div class="history-heading-icon"><i class="fas fa-chart-line" aria-hidden="true"></i></div>
+            <div>
+                <p class="history-eyebrow">TABLEAU DE BORD</p>
+                <h1>SUIVI DE CONSOMMATION</h1>
+                <p class="history-subtitle">Visualisez l'évolution de votre consommation d'eau</p>
+            </div>
+        </header>
+
+        <section class="charts-grid" aria-label="Graphiques de consommation">
+            <article class="chart-card">
+                <div class="chart-title-row">
+                    <span class="chart-icon"><i class="fas fa-calendar-day" aria-hidden="true"></i></span>
+                    <div>
+                        <h2>Consommation journalière</h2>
+                        <p>Évolution par jour</p>
+                    </div>
+                </div>
+                <div class="chart-canvas-wrap">
+                    <canvas id="heartRateChart1"></canvas>
+                </div>
+            </article>
+
+            <article class="chart-card">
+                <div class="chart-title-row">
+                    <span class="chart-icon"><i class="fas fa-calendar-week" aria-hidden="true"></i></span>
+                    <div>
+                        <h2>Consommation hebdomadaire</h2>
+                        <p>Évolution par semaine</p>
+                    </div>
+                </div>
+                <div class="chart-canvas-wrap">
+                    <canvas id="heartRateChart2"></canvas>
+                </div>
+            </article>
+
+            <article class="chart-card">
+                <div class="chart-title-row">
+                    <span class="chart-icon"><i class="fas fa-calendar-alt" aria-hidden="true"></i></span>
+                    <div>
+                        <h2>Consommation mensuelle</h2>
+                        <p>Évolution par mois</p>
+                    </div>
+                </div>
+                <div class="chart-canvas-wrap">
+                    <canvas id="heartRateChart3"></canvas>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <nav class="menu" aria-label="Navigation principale">
+        <a href="index1.html" class="menu-icon menu-icon-home" aria-label="Accueil"><i
+                class="fas fa-home"></i><span>Accueil</span></a>
+        <a href="seting.html" class="menu-icon menu-icon-seting" aria-label="Statistiques"><i
+                class="fas fa-chart-bar"></i><span>Stats</span></a>
+        <a href="notification.html" class="menu-icon menu-icon-notification" aria-label="Notifications"><i
+                class="fas fa-bell"></i><span>Alertes</span></a>
+        <a href="message.html" class="menu-icon menu-icon-message" aria-label="Messages"><i
+                class="fas fa-envelope"></i><span>Messages</span></a>
+        <a href="user.html" class="menu-icon menu-icon-user" aria-label="Profil"><i
+                class="fas fa-user"></i><span>Profil</span></a>
+    </nav>
+
+    <script src="barre/graph.js"></script>
+</body>
+
+</html>

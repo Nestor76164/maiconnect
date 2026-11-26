@@ -1,0 +1,684 @@
+/* Interface du compteur d'eau — styles de présentation uniquement */
+:root {
+  --blue: #1268d5;
+  --blue-dark: #0b3d79;
+  --blue-soft: #eaf3ff;
+  --ink: #172b4d;
+  --muted: #718096;
+  --line: #e6edf5;
+  --surface: #ffffff;
+  --page: #f3f7fc;
+  --green: #159b72;
+  --shadow: 0 12px 34px rgba(20, 55, 100, .08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: var(--page);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 34px 20px 110px;
+  color: var(--ink);
+  background: radial-gradient(circle at 8% 0%, #e5f1ff 0, transparent 28%), var(--page);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+.container {
+  width: min(100%, 900px);
+  margin: 0 auto;
+}
+
+.userProf {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 24px 28px;
+  margin-bottom: 30px;
+  background: linear-gradient(115deg, #fff 0%, #f7fbff 100%);
+  border: 1px solid #e5eef9;
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+}
+
+.profile-avatar-wrap {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.user {
+  display: block;
+  width: 104px;
+  height: 104px;
+  object-fit: cover;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #cfe3ff, 0 5px 16px rgba(18, 104, 213, .15);
+}
+
+.profile-online {
+  position: absolute;
+  right: 7px;
+  bottom: 7px;
+  width: 15px;
+  height: 15px;
+  background: #20b486;
+  border: 3px solid #fff;
+  border-radius: 50%;
+}
+
+.userDetails {
+  min-width: 0;
+}
+
+.profile-eyebrow,
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--blue);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+h1 {
+  margin: 0 0 9px;
+  color: var(--ink);
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -.5px;
+}
+
+.num {
+  margin: 0 0 3px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.numConteur {
+  margin: 0;
+  color: var(--blue);
+  font-size: 17px;
+  font-weight: 750;
+  letter-spacing: .7px;
+}
+
+.consumption-section {
+  padding: 0;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 3px 17px;
+}
+
+.section-heading h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(19px, 3vw, 24px);
+  font-weight: 800;
+  text-align: left;
+  text-transform: none;
+}
+
+.water-icon {
+  display: grid;
+  width: 45px;
+  height: 45px;
+  place-items: center;
+  color: var(--blue);
+  background: var(--blue-soft);
+  border-radius: 14px;
+  font-size: 19px;
+}
+
+.table-container {
+  max-width: 100%;
+  margin: 0 auto 28px;
+  padding: 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.metric-card {
+  min-width: 0;
+  padding: 19px 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fbfdff;
+}
+
+.metric-water {
+  background: linear-gradient(135deg, #f0f7ff, #fbfdff);
+}
+
+.metric-amount {
+  background: linear-gradient(135deg, #f0fbf7, #fbfefd);
+}
+
+.metric-label {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.metric-label i {
+  margin-right: 6px;
+  color: var(--blue);
+}
+
+.metric-amount .metric-label i {
+  color: var(--green);
+}
+
+.metric-card strong {
+  display: block;
+  overflow-wrap: anywhere;
+  color: var(--blue-dark);
+  font-size: clamp(22px, 3vw, 30px);
+  line-height: 1.2;
+  font-weight: 800;
+}
+
+.metric-amount strong {
+  color: #117b5c;
+}
+
+.metric-footnote {
+  display: block;
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.usage-panel {
+  margin-top: 18px;
+  padding: 19px;
+  background: #fbfdff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.usage-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 15px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.usage-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.usage-live span {
+  width: 7px;
+  height: 7px;
+  background: #20b486;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px #e0f6ee;
+}
+
+.progr {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.progress-container {
+  position: relative;
+  flex: 0 0 116px;
+  width: 116px;
+  height: 116px;
+  overflow: hidden;
+  background: #edf3fa;
+  border: 1px solid #dce7f3;
+  border-radius: 50%;
+}
+
+.progress-bar {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 0;
+  background: linear-gradient(180deg, #42a5f5, #1268d5);
+  transition: height .5s ease;
+}
+
+.progress-value {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+  color: var(--blue-dark);
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.par {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.65;
+  text-align: left;
+}
+
+.controle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin: 18px 0 0;
+  padding: 18px 20px;
+  background: #f7faff;
+  border: 1px solid #dce9f8;
+  border-radius: 16px;
+  text-align: left;
+}
+
+.control-copy {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+
+.control-icon {
+  display: grid;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  color: var(--blue);
+  background: #e5f1ff;
+  border-radius: 13px;
+  font-size: 17px;
+}
+
+.control-copy h3 {
+  margin: 0 0 4px;
+  font-size: 14px;
+}
+
+.control-copy p {
+  margin: 0 0 5px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+#observ1 {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 750;
+}
+
+/* Interrupteur : mêmes identifiants et comportement */
+.switch {
+  position: relative;
+  display: inline-block;
+  flex: 0 0 58px;
+  width: 58px;
+  height: 32px;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.switch input {
+  width: 0;
+  height: 0;
+  opacity: 0;
+}
+
+.slider {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  background: #cbd5e1;
+  border-radius: 20px;
+  transition: .25s;
+}
+
+.slider:before {
+  position: absolute;
+  bottom: 4px;
+  left: 4px;
+  width: 24px;
+  height: 24px;
+  content: "";
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .18);
+  transition: .25s;
+}
+
+input:checked+.slider {
+  background: var(--blue);
+}
+
+input:focus+.slider {
+  box-shadow: 0 0 0 3px rgba(18, 104, 213, .16);
+}
+
+input:checked+.slider:before {
+  transform: translateX(26px);
+}
+
+input:disabled+.slider {
+  cursor: not-allowed;
+  opacity: .55;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 11px;
+  margin-top: 20px;
+}
+
+.payment-link,
+.deconnecter-link {
+  display: inline-flex;
+  flex: 1 1 180px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 47px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 750;
+  text-decoration: none;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.payment-link {
+  background: linear-gradient(135deg, #1976e8, #1059b5);
+  box-shadow: 0 6px 15px rgba(18, 104, 213, .18);
+}
+
+.deconnecter-link {
+  background: #fff;
+  color: #d34b4b;
+  border: 1px solid #f0dada;
+}
+
+.payment-link:hover,
+.deconnecter-link:hover {
+  transform: translateY(-2px);
+}
+
+/* Navigation inférieure */
+.menu {
+  position: fixed;
+  z-index: 20;
+  right: 50%;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  width: min(560px, calc(100% - 32px));
+  min-height: 68px;
+  padding: 7px 10px;
+  transform: translateX(50%);
+  background: rgba(255, 255, 255, .96);
+  border: 1px solid #e5edf7;
+  border-radius: 19px;
+  box-shadow: 0 9px 30px rgba(18, 45, 80, .15);
+  backdrop-filter: blur(12px);
+}
+
+.menu-icon {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  color: #8190a5;
+  font-size: 17px;
+  text-decoration: none;
+  transition: color .2s;
+}
+
+.menu-icon span {
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.menu-icon:hover {
+  color: var(--blue);
+}
+
+@media (min-width: 900px) {
+  body {
+    padding-top: 48px;
+  }
+
+  .table-container {
+    padding: 28px;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 16px 13px 105px;
+  }
+
+  .userProf {
+    gap: 14px;
+    padding: 17px;
+    margin-bottom: 23px;
+    border-radius: 18px;
+  }
+
+  .user {
+    width: 76px;
+    height: 76px;
+  }
+
+  h1 {
+    font-size: 17px;
+  }
+
+  .profile-eyebrow {
+    font-size: 9px;
+  }
+
+  .num {
+    font-size: 11px;
+  }
+
+  .numConteur {
+    font-size: 15px;
+  }
+
+  .section-heading {
+    margin-bottom: 13px;
+  }
+
+  .section-heading h2 {
+    font-size: 19px;
+  }
+
+  .water-icon {
+    width: 39px;
+    height: 39px;
+  }
+
+  .table-container {
+    padding: 14px;
+    margin-bottom: 20px;
+    border-radius: 18px;
+  }
+
+  .metrics-grid {
+    gap: 9px;
+  }
+
+  .metric-card {
+    padding: 14px 12px;
+    border-radius: 13px;
+  }
+
+  .metric-label {
+    margin-bottom: 9px;
+    font-size: 10px;
+  }
+
+  .metric-card strong {
+    font-size: clamp(18px, 5vw, 24px);
+  }
+
+  .metric-footnote {
+    font-size: 10px;
+  }
+
+  .usage-panel {
+    padding: 14px;
+    margin-top: 13px;
+  }
+
+  .usage-heading {
+    font-size: 11px;
+  }
+
+  .progr {
+    gap: 13px;
+  }
+
+  .progress-container {
+    flex-basis: 88px;
+    width: 88px;
+    height: 88px;
+  }
+
+  .progress-value {
+    font-size: 16px;
+  }
+
+  .par {
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .controle {
+    padding: 14px 12px;
+    margin-top: 13px;
+  }
+
+  .control-copy {
+    gap: 9px;
+  }
+
+  .control-icon {
+    flex-basis: 36px;
+    width: 36px;
+    height: 36px;
+    font-size: 15px;
+  }
+
+  .control-copy h3 {
+    font-size: 12px;
+  }
+
+  .control-copy p {
+    font-size: 10px;
+  }
+
+  .actions {
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .payment-link,
+  .deconnecter-link {
+    flex-basis: 100%;
+    min-height: 44px;
+    font-size: 12px;
+  }
+
+  .menu {
+    bottom: 10px;
+    width: calc(100% - 22px);
+    min-height: 62px;
+    padding: 6px 5px;
+    border-radius: 17px;
+  }
+
+  .menu-icon {
+    font-size: 16px;
+  }
+
+  .menu-icon span {
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 360px) {
+  body {
+    padding-right: 9px;
+    padding-left: 9px;
+  }
+
+  .userProf {
+    gap: 10px;
+    padding: 13px;
+  }
+
+  .user {
+    width: 65px;
+    height: 65px;
+  }
+
+  h1 {
+    font-size: 15px;
+  }
+
+  .table-container {
+    padding: 10px;
+  }
+
+  .progr {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .progress-container {
+    align-self: center;
+  }
+
+  .par {
+    text-align: center;
+  }
+}

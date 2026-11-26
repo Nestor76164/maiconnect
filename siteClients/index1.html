@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons" />
+
+
+
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="barre/barre.css">
+  <script src="barre/barre.js"></script>
+  <title>home</title>
+
+
+  <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-database-compat.js"></script>
+</head>
+
+<body>
+  <main class="container">
+    <header class="userProf">
+      <div class="profile-avatar-wrap">
+        <img src="user.jpg" alt="Photo de profil" class="user">
+        <span class="profile-online" aria-label="Profil"></span>
+      </div>
+      <div class="userDetails">
+        <p class="profile-eyebrow">ESPACE ABONNÉ</p>
+        <h1>NESTOR KIBUKA</h1>
+        <p class="num">Numéro du compteur</p>
+        <p class="numConteur">10002468</p>
+      </div>
+    </header>
+
+    <section class="consumption-section" aria-labelledby="consumption-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">SUIVI EN DIRECT</p>
+          <h2 id="consumption-title">Votre consommation d'eau</h2>
+        </div>
+        <span class="water-icon"><i class="fas fa-tint" aria-hidden="true"></i></span>
+      </div>
+
+      <div class="table-container">
+        <div class="metrics-grid">
+          <article class="metric-card metric-water">
+            <span class="metric-label"><i class="fas fa-water" aria-hidden="true"></i> Consommation</span>
+            <strong id="ldr1Value">m³</strong>
+            <span class="metric-footnote">Volume relevé</span>
+          </article>
+          <article class="metric-card metric-amount">
+            <span class="metric-label"><i class="fas fa-wallet" aria-hidden="true"></i> Montant dû</span>
+            <strong id="CDF">fc</strong>
+            <span class="metric-footnote">À régler</span>
+          </article>
+        </div>
+
+        <section class="usage-panel" aria-label="Progression de consommation">
+          <div class="usage-heading">
+            <span>Indicateur de consommation</span>
+            <span class="usage-live"><span></span> En direct</span>
+          </div>
+          <div class="progr">
+            <div class="progress-container">
+              <div class="progress-bar" id="progressBar"></div>
+              <span class="progress-value" id="progressValue">0%</span>
+            </div>
+            <p class="par">Votre consommation d'eau est actualisée en temps réel. Le montant affiché correspond à votre
+              dette à régler.</p>
+          </div>
+        </section>
+
+        <section class="controle">
+          <div class="control-copy">
+            <span class="control-icon"><i class="fas fa-faucet" aria-hidden="true"></i></span>
+            <div>
+              <h3>Arrivée d'eau</h3>
+              <p>Contrôle à distance de votre compteur</p>
+              <span id="observ1" class="observ-placeholder default-text"></span>
+            </div>
+          </div>
+          <label class="switch" aria-label="Activer ou désactiver l'arrivée d'eau">
+            <input type="checkbox" id="toggleSwitch1">
+            <span class="slider"></span>
+          </label>
+        </section>
+
+        <div class="actions">
+          <a href="#" class="payment-link"><i class="fas fa-money-check-alt" aria-hidden="true"></i> Faire un
+            paiement</a>
+          <a href="../index.html" class="deconnecter-link"><i class="fas fa-sign-out-alt" aria-hidden="true"></i>
+            Déconnexion</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="menu" aria-label="Navigation principale">
+    <a href="index1.html" class="menu-icon menu-icon-home" aria-label="Accueil"><i
+        class="fas fa-home"></i><span>Accueil</span></a>
+    <a href="seting.html" class="menu-icon menu-icon-seting" aria-label="Statistiques"><i
+        class="fas fa-chart-bar"></i><span>Stats</span></a>
+    <a href="notification.html" class="menu-icon menu-icon-notification" aria-label="Notifications"><i
+        class="fas fa-bell"></i><span>Alertes</span></a>
+    <a href="message.html" class="menu-icon menu-icon-message" aria-label="Messages"><i
+        class="fas fa-envelope"></i><span>Messages</span></a>
+    <a href="user.html" class="menu-icon menu-icon-user" aria-label="Profil"><i
+        class="fas fa-user"></i><span>Profil</span></a>
+  </nav>
+
+  <style>
+    .menu-icon-home {
+      color: #1268d5;
+    }
+  </style>
+
+  <script type="module">
+    // Import the functions you need from the SDKs you need
+    import {initializeApp} from "https://www.gstatic.com/firebasejs/10.10.0/firebase-app.js";
+    // TODO: Add SDKs for Firebase products that you want to use
+    // https://firebase.google.com/docs/web/setup#available-libraries
+    // Your web app's Firebase configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyBkeYhHZc9Na0UHjETg9GABYsDZFx1bLtQ",
+      authDomain: "esp32-b9013.firebaseapp.com",
+      databaseURL: "https://esp32-b9013-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "esp32-b9013",
+      storageBucket: "esp32-b9013.appspot.com",
+      messagingSenderId: "547189202345",
+      appId: "1:547189202345:web:054bd09f1f7e66f7b538b8"
+    };
+
+    // Initialize Firebase
+    //const app = initializeApp(firebaseConfig);
+    firebase.initializeApp(firebaseConfig);
+    /*const messaging = firebase.messaging();
+    messaging.requestPermission()
+    .then(function(){
+      console.log('vous avez la permission');
+    })
+    .catch(function(err){
+      console.log('erreur de la permission');
+    })*/
+
+    const database = firebase.database();
+
+    //----------------------------Switch--------------------------------------------------------
+    // Récupérer les références des éléments des boutons basculants
+    const toggleSwitch1 = document.getElementById('toggleSwitch1');
+
+
+    // Référence à la base de données Firebase
+    const firebaseRef1 = firebase.database().ref('test/int');
+    const firebaseRef2 = firebase.database().ref('recev/etat');
+    const firebaseRefLDR = firebase.database().ref('test/ldr');
+
+    // Écouter les modifications de la valeur dans Firebase.
+    // Cette lecture met uniquement à jour l'état affiché : aucune incrémentation n'est lancée.
+    firebaseRef1.on('value', function (snapshot) {
+      const position = snapshot.val();
+      toggleSwitch1.checked = position === 1;
+
+      if (position === 1) {
+        observ1.textContent = "Activé";
+        observ1.style.color = "blue";
+      } else {
+        observ1.textContent = "Désactivé";
+        observ1.style.color = "red";
+      }
+    });
+
+    // Écouter les modifications de la valeur dans la base de données pour l'ag
+    firebaseRef2.on('value', function (snapshot) {
+      const position = snapshot.val();
+      toggleSwitch1.checked = position === 1;
+      if (toggleSwitch1.checked) {
+        toggleSwitch1.disabled = false; // Désactiver le bouton
+
+      } else {
+        toggleSwitch1.disabled = true; // Désactiver le bouton
+      }
+    });
+
+
+
+    toggleSwitch1.addEventListener('change', function () {
+      const isChecked = toggleSwitch1.checked;
+
+      sendValueToFirebase('recev/etat', isChecked ? 1 : 0);
+    });
+
+    // Ajouter un écouteur d'événements sur le bouton pour envoyer 1 ou 0 dans Firebase
+    toggleSwitch1.addEventListener('change', function () {
+      if (toggleSwitch1.checked) {
+        // Si le bouton est activé, envoyer 1 dans Firebase
+        firebaseRef1.set(1);
+        observ1.textContent = "Activé";
+        observ1.style.color = "blue";
+      } else {
+        // Si le bouton est désactivé, envoyer 0 dans Firebase
+        firebaseRef1.set(0);
+        observ1.textContent = "Désactivé";
+        observ1.style.color = "red";
+      }
+    });
+
+
+    //-----------------------------------------------------------------------------------
+
+    // valeur de CDF nestor
+    database.ref("CDF/NESTOR KIBUKA").on("value", (snapshot) => {
+      const CDF = snapshot.val();
+      document.getElementById("CDF").textContent = CDF + " fc";
+
+    });
+
+    // valeur de LDR 1
+    database.ref("test/ldr").on("value", (snapshot) => {
+      const ldr1Value = snapshot.val();
+      document.getElementById("ldr1Value").textContent = ldr1Value + " m³";
+      // pour effectuer la conversion de litre en fc
+      if (ldr1Value !== null && !isNaN(ldr1Value)) {
+        var litre = 200;
+        var result = Math.round(ldr1Value * litre);
+        firebase.database().ref('CDF/NESTOR KIBUKA').set(result)
+
+      }
+    });
+  </script>
+</body>
+
+</html>

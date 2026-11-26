@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f4f7fc">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="stylesN.css">
+    <title>Notifications</title>
+</head>
+
+<body class="notifications-page">
+    <main class="notifications-main">
+        <header class="notifications-header">
+            <div class="notifications-header-icon"><i class="fas fa-bell" aria-hidden="true"></i></div>
+            <div class="notifications-header-text">
+                <p class="notifications-kicker">ESPACE ABONNÉ</p>
+                <h1>Notifications</h1>
+                <p class="notifications-subtitle">Les informations concernant votre compteur</p>
+            </div>
+        </header>
+
+        <section class="notifications-list" aria-label="Liste des notifications">
+            <article class="notification-card notification-alert">
+                <div class="notification-icon"><i class="fas fa-exclamation-circle" aria-hidden="true"></i></div>
+                <div class="notification-content">
+                    <div class="notification-topline">
+                        <h2>Information importante</h2>
+                        <span class="notification-tag">Compte</span>
+                    </div>
+                    <p>Bonjour cher abonné, votre compteur a été désactivé en raison du non-paiement de vos factures.
+                        Vous pouvez vous rendre dans nos bureaux pour régler vos dettes ou effectuer le paiement en
+                        ligne. Merci beaucoup.</p>
+                </div>
+            </article>
+
+            <article class="notification-card notification-success">
+                <div class="notification-icon"><i class="fas fa-check-circle" aria-hidden="true"></i></div>
+                <div class="notification-content">
+                    <div class="notification-topline">
+                        <h2>Paiement confirmé</h2>
+                        <span class="notification-tag">Paiement</span>
+                    </div>
+                    <p>Votre paiement de 33.000 FC a été enregistré avec succès.</p>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <nav class="menu" aria-label="Navigation principale">
+        <a href="index1.html" class="menu-icon menu-icon-home" aria-label="Accueil"><i
+                class="fas fa-home"></i><span>Accueil</span></a>
+        <a href="seting.html" class="menu-icon menu-icon-seting" aria-label="Statistiques"><i
+                class="fas fa-chart-bar"></i><span>Stats</span></a>
+        <a href="notification.html" class="menu-icon menu-icon-notification" aria-label="Notifications"><i
+                class="fas fa-bell"></i><span>Alertes</span></a>
+        <a href="message.html" class="menu-icon menu-icon-message" aria-label="Messages"><i
+                class="fas fa-envelope"></i><span>Messages</span></a>
+        <a href="user.html" class="menu-icon menu-icon-user" aria-label="Profil"><i
+                class="fas fa-user"></i><span>Profil</span></a>
+    </nav>
+</body>
+
+</html>
