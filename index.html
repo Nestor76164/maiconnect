@@ -1,168 +1,299 @@
 <!DOCTYPE html>
-<!-- Coding By CodingNepal - www.codingnepalweb.com -->
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WaterWatch</title>
-    <!-- Google Fonts Link For Icons -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@48,400,0,0">
+    <meta name="theme-color" content="#073b67">
+    <meta name="description"
+        content="WaterWatch, plateforme intelligente de suivi et de gestion de la consommation d'eau.">
+    <title>WaterWatch | Portail de connexion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
     <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-database-compat.js"></script>
 </head>
+
 <body>
-    <header>
-        <nav class="navbar">
-            <span class="hamburger-btn material-symbols-rounded">menu</span>
-            <a href="#" class="logo">
-                <img src="images/kivu.jpg" alt="logo">
-                <h2>Ir. Nestor KL</h2>
-            </a>
-            <ul class="links">
-                <span class="close-btn material-symbols-rounded">close</span>
-                <li><a href="indexx.html">Acceil</a></li>
-                <li><a href="#">Information</a></li>
-                <li><a href="#">Historique</a></li>
-                <li><a href="#">À propos</a></li>
-                <li><a href="#">Contactes utilisateurs</a></li>
-            </ul>
-            <button class="login-btn">SE CONNECTER</button>
-        </nav>
-    </header>
-    <div class="blur-bg-overlay"></div>
-    <div class="form-popup">
-        <span class="close-btn material-symbols-rounded">close</span>
-        <div class="form-box login">
-            <div class="form-details">
-                <h2>Content de vous revoir !</h2>
-                <p>Veuillez vous connecter en utilisant vos informations personnelles pour acceder aux données</p>
-            </div>
-            <div class="form-content">
-                <h2>SE CONNECTER</h2>
-                <div id="alertContainer"></div>
-                <form id="monFormulaire">
-                    <div class="input-field">
-                        <input type="text" id="username" name="username" required>
-                        <label for="username" data-default-label="E-mail" ></label>
+    <div class="page-shell">
+        <header class="site-header">
+            <nav class="navbar" aria-label="Navigation principale">
+                <span class="hamburger-btn material-symbols-rounded" aria-label="Ouvrir le menu">menu</span>
+                <a href="#" class="logo" aria-label="WaterWatch - Accueil">
+                    <img src="images/kivu.jpg" alt="Logo WaterWatch">
+                    <span class="logo-copy">
+                        <strong>MAI<span>CONNECT</span>-RDC</strong>
+                        <small>Gestion intelligente de l'eau</small>
+                    </span>
+                </a>
+                <ul class="links">
+                    <span class="close-btn material-symbols-rounded" aria-label="Fermer le menu">close</span>
+                    <li><a href="#accueil">Accueil</a></li>
+                    <li><a href="#solution">La solution</a></li>
+                    <li><a href="#concepteur">Le concepteur</a></li>
+                </ul>
+                <button class="login-btn" type="button">
+                    <span class="material-symbols-rounded">lock</span>
+                    Se connecter
+                </button>
+            </nav>
+        </header>
+
+        <main>
+            <section class="hero" id="accueil">
+                <div class="hero-copy">
+                    <div class="eyebrow"><span class="eyebrow-dot"></span> INNOVATION • EAU • TECHNOLOGIE</div>
+                    <p class="hero-kicker">Une nouvelle approche de la gestion de l'eau</p>
+                    <h1>Maîtriser chaque goutte.<br><span>Connecter chaque compteur.</span></h1>
+                    <p class="hero-description">
+                        Maiconnect est une solution de supervision intelligente conçue pour faciliter
+                        le suivi de la consommation d'eau, la télérelève des compteurs et la gestion
+                        des données en temps réel.
+                    </p>
+                    <div class="hero-actions">
+                        <span class="hero-note"><span class="material-symbols-rounded">verified_user</span> Accès
+                            sécurisé à votre espace</span>
+                        <span class="hero-note"><span class="material-symbols-rounded">sensors</span> Suivi
+                            connecté</span>
                     </div>
-                    <div class="input-field">
-                        <input type="password" id="password" name="password" required>
-                        <label for="password" data-default-label="Mot de passe"></label>
+                    <div class="hero-bottom-line">
+                        <span class="line"></span>
+                        <span>Une technologie au service d'une gestion plus efficace</span>
                     </div>
-                     <button type="submit" value="Soumettre" >Se connecter</button>
-                     <input type="checkbox" id="changeTextCheckbox">
-                     <label for="changeTextCheckbox" data-default-label="E-mail"> veuillez sélectionner si vous souhaitez vous connecter en tant qu'un client</label>
-                     </div>
+                </div>
+
+                <div class="hero-visual" aria-label="Illustration de la gestion intelligente de l'eau">
+                    <div class="visual-glow"></div>
+                    <div class="water-orbit orbit-one"></div>
+                    <div class="water-orbit orbit-two"></div>
+                    <div class="meter-product">
+                        <img src="images/compteur-mai-connect.png"
+                            alt="Compteur d'eau intelligent MAI CONNECT - RDC conçu pour la télérelève et la télégestion">
+                        <div class="meter-product-caption">
+                            <span class="meter-product-kicker">ÉQUIPEMENT CONNECTÉ</span>
+                            <strong>MAI CONNECT – RDC</strong>
+                            <small>Compteur intelligent • Télérelève • Télégestion</small>
+                        </div>
+                    </div>
+                    <div class="floating-chip chip-top"><span class="material-symbols-rounded">query_stats</span>
+                        Données en temps réel</div>
+                    <div class="floating-chip chip-bottom"><span class="material-symbols-rounded">eco</span> Gestion
+                        responsable de l'eau</div>
+                    <div class="visual-watermark">WW</div>
+                </div>
+            </section>
+
+            <section class="solution-strip" id="solution">
+                <div class="section-heading">
+                    <span class="section-overline">LA SOLUTION MAICONNECT</span>
+                    <h2>Le suivi de l'eau, en toute simplicité</h2>
+                    <p>Des outils numériques pour accompagner la modernisation du suivi de la consommation et des
+                        services liés à l'eau.</p>
+                </div>
+                <div class="feature-grid">
+                    <article class="feature-card">
+                        <div class="feature-icon"><span class="material-symbols-rounded">speed</span></div>
+                        <h3>Compteurs connectés</h3>
+                        <p>Collecte et remontée des informations de consommation depuis les équipements connectés.</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-icon"><span class="material-symbols-rounded">monitoring</span></div>
+                        <h3>Télérelève & supervision</h3>
+                        <p>Consultation des données et suivi à distance depuis une interface centralisée.</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-icon"><span class="material-symbols-rounded">receipt_long</span></div>
+                        <h3>Gestion de la consommation</h3>
+                        <p>Des informations utiles pour mieux comprendre et gérer l'utilisation de l'eau.</p>
+                    </article>
+                </div>
+                <p class="institution-note"><span class="material-symbols-rounded">info</span> Une initiative
+                    technologique indépendante, pensée en réponse aux enjeux de modernisation du secteur de l'eau,
+                    notamment ceux rencontrés par la REGIDESO. Cette présentation ne constitue pas une annonce
+                    officielle de partenariat.</p>
+            </section>
+
+            <section class="designer-section" id="concepteur">
+                <div class="designer-photo-wrap">
+                    <div class="designer-photo-frame">
+                        <img src="images/rob.jpg" alt="Portrait du concepteur de WaterWatch">
+                        <span class="photo-corner photo-corner-tl"></span>
+                        <span class="photo-corner photo-corner-br"></span>
+                    </div>
+                    <div class="designer-tag"><span class="material-symbols-rounded">engineering</span> Conception &
+                        innovation</div>
+                </div>
+                <div class="designer-copy">
+                    <span class="section-overline">À L'ORIGINE DU PROJET</span>
+                    <h2>Une vision portée par<br><span>l'ingénierie et l'innovation.</span></h2>
+                    <p class="designer-name">Ir. Nestor KL</p>
+                    <p>Concepteur de maiconnect, une initiative qui met les technologies connectées au service du suivi
+                        intelligent de l'eau, de la télégestion et de l'amélioration de l'expérience utilisateur.</p>
+                    <div class="designer-signature"><span></span> Imaginer • Concevoir • Connecter</div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <a href="#accueil" class="footer-brand">MAI<span>CONNECT</span>-RDC</a>
+            <p>Une gestion de l'eau plus connectée, plus claire et plus intelligente.</p>
+            <small>© 2026 Maiconnect — Projet conçu par Ir. Nestor KL</small>
+        </footer>
     </div>
 
-
-
-
-
-
-
-
+    <div class="blur-bg-overlay"></div>
+    <section class="form-popup" role="dialog" aria-modal="true" aria-labelledby="login-title">
+        <span class="close-btn material-symbols-rounded" aria-label="Fermer">close</span>
+        <div class="form-box login">
+            <div class="form-details">
+                <div class="login-brand-mark"><span class="material-symbols-rounded">water_drop</span></div>
+                <span class="login-overline">PORTAIL MAICONNECT</span>
+                <h2>Bienvenue dans votre espace.</h2>
+                <p>Connectez-vous pour accéder aux outils de suivi, de supervision et de gestion de votre compte.</p>
+                <div class="login-security"><span class="material-symbols-rounded">shield_lock</span> Connexion
+                    sécurisée</div>
+            </div>
+            <div class="form-content">
+                <div class="form-heading">
+                    <span class="form-heading-icon material-symbols-rounded">account_circle</span>
+                    <div>
+                        <span class="section-overline">ACCÈS À LA PLATEFORME</span>
+                        <h2 id="login-title">Se connecter</h2>
+                    </div>
+                </div>
+                <p class="form-intro">Saisissez vos identifiants pour continuer.</p>
+                <div id="alertContainer" aria-live="polite"></div>
+                <form id="monFormulaire">
+                    <div class="input-field">
+                        <span class="material-symbols-rounded field-icon">person</span>
+                        <input type="text" id="username" name="username" autocomplete="username" required>
+                        <label for="username" data-default-label="E-mail">E-mail</label>
+                    </div>
+                    <div class="input-field">
+                        <span class="material-symbols-rounded field-icon">lock</span>
+                        <input type="password" id="password" name="password" autocomplete="current-password" required>
+                        <label for="password" data-default-label="Mot de passe">Mot de passe</label>
+                    </div>
+                    <button type="submit" value="Soumettre">
+                        <span>Accéder à mon espace</span>
+                        <span class="material-symbols-rounded">arrow_forward</span>
+                    </button>
+                    <label class="client-toggle" for="changeTextCheckbox">
+                        <input type="checkbox" id="changeTextCheckbox">
+                        <span class="custom-check"></span>
+                        <span>Je me connecte en tant que client</span>
+                    </label>
+                </form>
+                <div class="form-footer-note"><span class="material-symbols-rounded">info</span> Vos identifiants sont
+                    nécessaires pour accéder à votre espace.</div>
+            </div>
+        </div>
+    </section>
 
     <script type="module">
-      // Import the functions you need from the SDKs you need
-      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.10.0/firebase-app.js";
-      
-      // Your web app's Firebase configuration
-      const firebaseConfig = {
-        apiKey: "AIzaSyBkeYhHZc9Na0UHjETg9GABYsDZFx1bLtQ",
-        authDomain: "esp32-b9013.firebaseapp.com",
-        databaseURL: "https://esp32-b9013-default-rtdb.europe-west1.firebasedatabase.app",
-        projectId: "esp32-b9013",
-        storageBucket: "esp32-b9013.appspot.com",
-        messagingSenderId: "547189202345",
-        appId: "1:547189202345:web:054bd09f1f7e66f7b538b8"
-      };
-    
-      // Initialize Firebase
-      firebase.initializeApp(firebaseConfig);
-      const database = firebase.database();
-  
-      // Écoutez l'événement de soumission du formulaire
-      document.getElementById('monFormulaire').addEventListener('submit', function(event) {
-        event.preventDefault(); // Empêche l'envoi du formulaire classique
-    
-        // Récupérez les valeurs des champs du formulaire
-        var username = document.getElementById('username').value;
-        var password = document.getElementById('password').value;
-    
-        // Vérifiez les informations dans la base de données Firebase pour les utilisateurs
-        firebase.database().ref('utilisateurs/' + username).once('value', function(snapshot) {
-          var utilisateur = snapshot.val();
-    
-          // Vérifiez si l'utilisateur existe et si le mot de passe correspond
-          if (utilisateur && utilisateur.password == password) {
-            // Redirigez vers une autre page
-            window.location.href = 'monitoring.html';
-            document.getElementById('monFormulaire').reset();
-          } else {
-            // Vérifiez les informations dans la base de données Firebase pour les administrateurs
-            firebase.database().ref('finance/' + username).once('value', function(snapshot) {
-              var admin = snapshot.val();
-    
-              // Vérifiez si l'administrateur existe et si le mot de passe correspond
-              if (admin && admin.password == password) {
-                // Redirigez vers une autre page
-                window.location.href = 'payement.html';
-                document.getElementById('monFormulaire').reset();
-              } else {
-                firebase.database().ref('client/' + username).once('value', function(snapshot) {
-                  var clients = snapshot.val();
-        
-                  // Vérifiez si l'administrateur existe et si le mot de passe correspond
-                  if (clients && clients.password == password) {
+        // Import the functions you need from the SDKs you need
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.10.0/firebase-app.js";
+
+        // Your web app's Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyBkeYhHZc9Na0UHjETg9GABYsDZFx1bLtQ",
+            authDomain: "esp32-b9013.firebaseapp.com",
+            databaseURL: "https://esp32-b9013-default-rtdb.europe-west1.firebasedatabase.app",
+            projectId: "esp32-b9013",
+            storageBucket: "esp32-b9013.appspot.com",
+            messagingSenderId: "547189202345",
+            appId: "1:547189202345:web:054bd09f1f7e66f7b538b8"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+
+        // Écoutez l'événement de soumission du formulaire
+        document.getElementById('monFormulaire').addEventListener('submit', function (event) {
+            event.preventDefault(); // Empêche l'envoi du formulaire classique
+
+            // Récupérez les valeurs des champs du formulaire
+            var username = document.getElementById('username').value;
+            var password = document.getElementById('password').value;
+
+            // Vérifiez les informations dans la base de données Firebase pour les utilisateurs
+            firebase.database().ref('utilisateurs/' + username).once('value', function (snapshot) {
+                var utilisateur = snapshot.val();
+
+                // Vérifiez si l'utilisateur existe et si le mot de passe correspond
+                if (utilisateur && utilisateur.password == password) {
                     // Redirigez vers une autre page
-                    window.location.href = 'siteClients/index1.html';
+                    window.location.href = 'monitoring.html';
                     document.getElementById('monFormulaire').reset();
-                  } else {
-                    // Affichez un message d'erreur et réinitialisez le formulaire
-                    var alertElement = document.createElement('div');
-                    alertElement.className = 'alert';
-                    alertElement.textContent = 'Identifiants incorrects, veuillez recommencer';
-        
-                    var alertContainer = document.getElementById('alertContainer');
-                    alertContainer.innerHTML = ''; // Efface tout contenu précédent dans le conteneur
-                    alertContainer.appendChild(alertElement);
-        
-                    document.getElementById('monFormulaire').reset();
-        
-                    // Supprime l'alerte après 3 secondes
-                    setTimeout(function() {
-                      alertContainer.removeChild(alertElement);
-                    }, 5000);
-                  }
-                });
-              }
+                } else {
+                    // Vérifiez les informations dans la base de données Firebase pour les administrateurs
+                    firebase.database().ref('finance/' + username).once('value', function (snapshot) {
+                        var admin = snapshot.val();
+
+                        // Vérifiez si l'administrateur existe et si le mot de passe correspond
+                        if (admin && admin.password == password) {
+                            // Redirigez vers une autre page
+                            window.location.href = 'payement.html';
+                            document.getElementById('monFormulaire').reset();
+                        } else {
+                            firebase.database().ref('client/' + username).once('value', function (snapshot) {
+                                var clients = snapshot.val();
+
+                                // Vérifiez si l'administrateur existe et si le mot de passe correspond
+                                if (clients && clients.password == password) {
+                                    // Redirigez vers une autre page
+                                    window.location.href = 'siteClients/index1.html';
+                                    document.getElementById('monFormulaire').reset();
+                                } else {
+                                    // Affichez un message d'erreur et réinitialisez le formulaire
+                                    var alertElement = document.createElement('div');
+                                    alertElement.className = 'alert';
+                                    alertElement.textContent = 'Identifiants incorrects, veuillez recommencer';
+
+                                    var alertContainer = document.getElementById('alertContainer');
+                                    alertContainer.innerHTML = ''; // Efface tout contenu précédent dans le conteneur
+                                    alertContainer.appendChild(alertElement);
+
+                                    document.getElementById('monFormulaire').reset();
+
+                                    // Supprime l'alerte après 3 secondes
+                                    setTimeout(function () {
+                                        alertContainer.removeChild(alertElement);
+                                    }, 5000);
+                                }
+                            });
+                        }
+                    });
+                }
+            }, function (error) {
+                // Une erreur s'est produite lors de la récupération des données dans la base de données Firebase
+                console.error(error);
+
+                // Affichez un message d'erreur générique
+                var alertElement = document.createElement('div');
+                alertElement.className = 'alert';
+                alertElement.textContent = 'Une erreur s\'est produite lors de la vérification des identifiants';
+
+                var alertContainer = document.getElementById('alertContainer');
+                alertContainer.innerHTML = ''; // Efface tout contenu précédent dans le conteneur
+                alertContainer.appendChild(alertElement);
+
+                document.getElementById('monFormulaire').reset();
+
+                // Supprime l'alerte après 3 secondes
+                setTimeout(function () {
+                    alertContainer.removeChild(alertElement);
+                }, 5000);
             });
-          }
-        }, function(error) {
-          // Une erreur s'est produite lors de la récupération des données dans la base de données Firebase
-          console.error(error);
-    
-          // Affichez un message d'erreur générique
-          var alertElement = document.createElement('div');
-          alertElement.className = 'alert';
-          alertElement.textContent = 'Une erreur s\'est produite lors de la vérification des identifiants';
-    
-          var alertContainer = document.getElementById('alertContainer');
-          alertContainer.innerHTML = ''; // Efface tout contenu précédent dans le conteneur
-          alertContainer.appendChild(alertElement);
-    
-          document.getElementById('monFormulaire').reset();
-    
-          // Supprime l'alerte après 3 secondes
-          setTimeout(function() {
-            alertContainer.removeChild(alertElement);
-          }, 5000);
         });
-      });
     </script>
 
 </body>
+
 </html>
